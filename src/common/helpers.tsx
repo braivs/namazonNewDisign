@@ -43,6 +43,13 @@ export const yearsConverter = (years: string | undefined): string | undefined =>
     return `${startYear} - ${endYear}`; // Return the formatted date range
 };
 
+/** Catalog and detail URL segment: `nct01` when a code is set, otherwise `nc` plus the id. */
+export function videoPublicSlug(video: {id: number; code?: string}): string {
+    const code = video.code?.trim()
+    if (code) return code.toLowerCase()
+    return 'nc' + formatNumber(video.id)
+}
+
 export function formatNumber(num: number): string {
     const strNum = num.toString();
     if (strNum.includes('.')) {

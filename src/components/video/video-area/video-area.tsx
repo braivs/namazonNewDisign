@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import React, {useMemo} from 'react'
-import {formatNumber} from '@/common/helpers'
+import {videoPublicSlug} from '@/common/helpers'
 import s from './video-area.module.scss'
 import cn from 'classnames'
 import {Category} from '@/common/types'
@@ -87,10 +87,10 @@ const VideoArea = () => {
                       {categoryLabel} - {item.code ?? `NC${item.id}`}
                     </div>
                     <h4 className="research-item__title mb-20" style={{fontSize: '19px'}}>
-                      <Link href={`/video/nc${formatNumber(item.id)}`}>{title}</Link>
+                      <Link href={`/video/${videoPublicSlug(item)}`}>{title}</Link>
                     </h4>
                     {item.des ? <p>{item.des}</p> : null}
-                    <Link href={`/video/nc${formatNumber(item.id)}`} className="research-item__btn">
+                    <Link href={`/video/${videoPublicSlug(item)}`} className="research-item__btn">
                       {tCommon('readMore')}
                     </Link>
                   </div>

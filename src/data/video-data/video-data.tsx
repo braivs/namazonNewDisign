@@ -681,8 +681,9 @@ const video_data_src_all: Array<Video_data_src_all> = [
     duration: '20:12',
     isPreviewScrollable: true,
   },
+  // Topless starts at 1001 so it doesn't eat the next regular video number (NC89 onward).
   {
-    id: 89,
+    id: 1001,
     code: 'NCT01',
     title: 'Sima vs Siya',
     category: 'TOPLESS',
@@ -690,7 +691,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
     isPreviewScrollable: true,
   },
   {
-    id: 90,
+    id: 1002,
     code: 'NCT02',
     title: 'Sima vs Maria',
     category: 'TOPLESS',
