@@ -1,16 +1,33 @@
 'use client'
 
-import React from 'react'
+import React, {useEffect, useRef, useState} from 'react'
+import {createPortal} from 'react-dom'
 import {useAppDispatch} from '@/shared/hooks/useAppDispatch'
-import {selected_categorySelector, videoActions} from '@/data/video-data/video-data.slice'
+import {selected_categorySelector, showToplessSelector, videoActions} from '@/data/video-data/video-data.slice'
 import cn from 'classnames'
 import sC from '@/common/styles.module.scss'
+import s from './banner-video.module.scss'
 import {useAppSelector} from '@/app/store/store'
 import {useTranslation} from 'react-i18next'
+
+const AGE_KEY = 'namazon-topless-18'
+
+const isAdultConfirmed = () => {
+  try {
+    return sessionStorage.getItem(AGE_KEY) === 'yes'
+  } catch {
+    return false
+  }
+}
 
 const BannerVideo = () => {
   const {t} = useTranslation('banner')
   const dispatch = useAppDispatch()
+  const [askAge, setAskAge] = useState<null | 'category' | 'checkbox'>(null)
+  const yesRef = useRef<HTMLButtonElement>(null)
+
+  const selected_category = useAppSelector(selected_categorySelector)
+  const showTopless = useAppSelector(showToplessSelector)
 
   const onAll = () => dispatch(videoActions.allVideos())
   const onWrestling = () => dispatch(videoActions.filterVideos('SUBMISSION WRESTLING'))
@@ -18,7 +35,55 @@ const BannerVideo = () => {
   const onMixedWrestling = () => dispatch(videoActions.filterVideos('MIXED WRESTLING'))
   const onFree = () => dispatch(videoActions.filterVideos('FREE'))
 
-  const selected_category = useAppSelector(selected_categorySelector)
+  const openTopless = () => {
+    if (isAdultConfirmed()) {
+      dispatch(videoActions.filterVideos('TOPLESS'))
+      return
+    }
+    setAskAge('category')
+  }
+
+  const onToggleTopless = () => {
+    if (showTopless) {
+      dispatch(videoActions.setShowTopless(false))
+      return
+    }
+    if (isAdultConfirmed()) {
+      dispatch(videoActions.setShowTopless(true))
+      return
+    }
+    setAskAge('checkbox')
+  }
+
+  const confirmAge = () => {
+    try {
+      sessionStorage.setItem(AGE_KEY, 'yes')
+    } catch {
+      // Private mode can block storage. The list still opens for this click.
+    }
+    const reason = askAge
+    setAskAge(null)
+    if (reason === 'category') {
+      dispatch(videoActions.filterVideos('TOPLESS'))
+      return
+    }
+    dispatch(videoActions.setShowTopless(true))
+  }
+
+  useEffect(() => {
+    if (!askAge) return
+    yesRef.current?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAskAge(null)
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [askAge])
 
   return (
     <section
@@ -57,6 +122,20 @@ const BannerVideo = () => {
                 >
                   {t('video.mixedWrestling')}
                 </div>
+                <div
+                  className={cn(sC.element, selected_category === 'TOPLESS' && sC.selectedCategory)}
+                  role="button"
+                  tabIndex={0}
+                  onClick={openTopless}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      openTopless()
+                    }
+                  }}
+                >
+                  {t('video.topless')}
+                </div>
                 <div className={sC.freeGroup}>
                   <span className={sC.separator} aria-hidden>
                     ·
@@ -70,9 +149,39 @@ const BannerVideo = () => {
                 </div>
               </div>
             </div>
+            <label className={s.showTopless}>
+              <input type="checkbox" checked={showTopless} onChange={onToggleTopless} />
+              {t('video.showTopless')}
+            </label>
           </div>
         </div>
       </div>
+      {askAge &&
+        createPortal(
+          <div className={s.backdrop} onClick={() => setAskAge(null)}>
+            <div
+              className={s.dialog}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="topless-age-title"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <p id="topless-age-title" className={s.title}>
+                {t('video.ageTitle')}
+              </p>
+              <p className={s.text}>{t('video.ageText')}</p>
+              <div className={s.actions}>
+                <button ref={yesRef} type="button" className={s.yes} onClick={confirmAge}>
+                  {t('video.ageYes')}
+                </button>
+                <button type="button" className={s.no} onClick={() => setAskAge(null)}>
+                  {t('video.ageNo')}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   )
 }

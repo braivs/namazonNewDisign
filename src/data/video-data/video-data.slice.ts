@@ -2,10 +2,18 @@ import {video_data, Video_data} from "@/data/video-data/video-data"
 import {createSlice, PayloadAction} from "@reduxjs/toolkit"
 import {Category} from "@/common/types"
 
+const visibleVideos = (videos: Video_data[], category: Category, showTopless: boolean) => {
+  if (category === 'ALL') {
+    return showTopless ? videos : videos.filter((video) => video.category !== 'TOPLESS')
+  }
+  return videos.filter((video) => video.category === category)
+}
+
 const initialState: VideoState = {
   videos: video_data,
-  filtered_videos: video_data,
-  selected_category: 'ALL'
+  filtered_videos: visibleVideos(video_data, 'ALL', false),
+  selected_category: 'ALL',
+  showTopless: false,
 }
 
 const videosSlice = createSlice ({
@@ -13,26 +21,36 @@ const videosSlice = createSlice ({
   name: 'videos',
   reducers: {
     filterVideos(state, action: PayloadAction<Category>) {
-      state.filtered_videos = state.videos.filter(value => value.category === action.payload)
+      if (action.payload === 'TOPLESS') state.showTopless = true
       state.selected_category = action.payload
+      state.filtered_videos = visibleVideos(state.videos, action.payload, state.showTopless)
     },
     allVideos(state) {
-      state.filtered_videos = state.videos
       state.selected_category = 'ALL'
-    }
+      state.filtered_videos = visibleVideos(state.videos, 'ALL', state.showTopless)
+    },
+    setShowTopless(state, action: PayloadAction<boolean>) {
+      state.showTopless = action.payload
+      if (!action.payload && state.selected_category === 'TOPLESS') {
+        state.selected_category = 'ALL'
+      }
+      state.filtered_videos = visibleVideos(state.videos, state.selected_category, state.showTopless)
+    },
   },
   selectors: {
     videosSelector: state => state.filtered_videos,
-    selected_categorySelector: state => state.selected_category
+    selected_categorySelector: state => state.selected_category,
+    showToplessSelector: state => state.showTopless,
   }
 })
 
 export const videoActions = videosSlice.actions
 export const videoReducer = videosSlice.reducer
-export const { videosSelector, selected_categorySelector } = videosSlice.selectors
+export const { videosSelector, selected_categorySelector, showToplessSelector } = videosSlice.selectors
 
 type VideoState = {
   videos: Array<Video_data>
   filtered_videos: Array<Video_data>
   selected_category: Category
+  showTopless: boolean
 }

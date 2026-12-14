@@ -13,6 +13,7 @@ export const videoEn = {
     MMA: 'MMA',
     'MIXED WRESTLING': 'MIXED WRESTLING',
     BOXING: 'BOXING',
+    TOPLESS: 'TOPLESS',
     FREE: 'FREE VIDEOS',
   },
   titles: {},

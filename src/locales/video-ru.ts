@@ -13,6 +13,7 @@ export const videoRu = {
     MMA: 'MMA',
     'MIXED WRESTLING': 'Смешанная борьба',
     BOXING: 'Кикбоксинг, муай тай',
+    TOPLESS: 'Топлес',
     FREE: 'Бесплатные видео',
   },
   titles: {

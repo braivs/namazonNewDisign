@@ -25,6 +25,8 @@ const stylePicker = (category: Category) => {
       return s.violet
     case 'FREE':
       return s.free
+    case 'TOPLESS':
+      return s.topless
     default:
       return ''
   }
