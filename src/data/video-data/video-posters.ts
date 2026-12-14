@@ -8,10 +8,10 @@ const posterFiles = new Set<string>(posterContext.keys())
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** Public paths for a clip cover: NC{code}.jpg, then NC{code}_2.jpg, NC{code}_3.jpg, and so on. */
-export function videoPosterSlides(id: number): string[] {
-  const code = formatNumber(id)
-  const extraRe = new RegExp(`^\\./NC${escapeRegExp(code)}_(\\d+)\\.jpg$`)
+/** Public paths for a clip cover: {base}.jpg, then {base}_2.jpg, {base}_3.jpg, and so on. */
+export function videoPosterSlides(id: number, posterCode?: string): string[] {
+  const base = posterCode?.trim() || `NC${formatNumber(id)}`
+  const extraRe = new RegExp(`^\\./${escapeRegExp(base)}_(\\d+)\\.jpg$`)
   const extras: {order: number; name: string}[] = []
 
   posterFiles.forEach((file) => {
@@ -25,8 +25,8 @@ export function videoPosterSlides(id: number): string[] {
   extras.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
 
   const slides: string[] = []
-  if (posterFiles.has(`./NC${code}.jpg`)) {
-    slides.push(`/assets/img/video/NC${code}.jpg`)
+  if (posterFiles.has(`./${base}.jpg`)) {
+    slides.push(`/assets/img/video/${base}.jpg`)
   }
   for (const extra of extras) {
     if (slides.length >= MAX_POSTER_FRAMES) {

@@ -34,16 +34,21 @@ const stylePicker = (category: Category) => {
 
 const VideoThumb = ({
   id,
+  posterCode,
   fallback,
   alt,
   scrollable,
 }: {
   id: number
+  posterCode?: string
   fallback: string
   alt: string
   scrollable?: boolean
 }) => {
-  const slides = useMemo(() => (scrollable ? videoPosterSlides(id) : []), [id, scrollable])
+  const slides = useMemo(
+    () => (scrollable ? videoPosterSlides(id, posterCode) : []),
+    [id, posterCode, scrollable],
+  )
 
   if (!scrollable || slides.length < 2) {
     return <img src={fallback} alt={alt} />
@@ -71,6 +76,7 @@ const VideoArea = () => {
                   <div className="research-item__thum fix mb-20">
                     <VideoThumb
                       id={item.id}
+                      posterCode={item.code}
                       fallback={item.img}
                       alt={title}
                       scrollable={item.isPreviewScrollable}
@@ -78,7 +84,7 @@ const VideoArea = () => {
                   </div>
                   <div className={cn('research-item__content', s.researchItemContent)}>
                     <div className={cn(s.previousStyle, stylePicker(item.category))}>
-                      {categoryLabel} - NC{item.id}
+                      {categoryLabel} - {item.code ?? `NC${item.id}`}
                     </div>
                     <h4 className="research-item__title mb-20" style={{fontSize: '19px'}}>
                       <Link href={`/video/nc${formatNumber(item.id)}`}>{title}</Link>

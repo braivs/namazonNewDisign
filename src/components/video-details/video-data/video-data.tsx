@@ -26,7 +26,7 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
     ? t(`titles.${videoTitleKey(videoData.id)}`, {defaultValue: videoData.title})
     : ''
 
-  const videoCode = `NC${videoDataIdFormatted}`
+  const videoCode = videoData?.code?.trim() || `NC${videoDataIdFormatted}`
   const hasPurchase = Boolean(videoData?.patreonId?.trim())
   const hasDownload = Boolean(videoData?.downloadUrl?.trim())
   const hasSecondPurchase = Boolean(videoData?.patreonId2?.trim())
@@ -73,7 +73,7 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
 
   return (
     <div className={sC.compArticlesVideoGirl}>
-      <h3>{`NC${videoDataIdFormatted}`}</h3>
+      <h3>{videoCode}</h3>
       <h4>{title}</h4>
       <Row>
         <Col

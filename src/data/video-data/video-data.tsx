@@ -680,6 +680,22 @@ const video_data_src_all: Array<Video_data_src_all> = [
     category: 'SUBMISSION WRESTLING',
     duration: '20:12',
     isPreviewScrollable: true,
+  },
+  {
+    id: 89,
+    code: 'NCT01',
+    title: 'Sima vs Siya',
+    category: 'TOPLESS',
+    duration: '7:30',
+    isPreviewScrollable: true,
+  },
+  {
+    id: 90,
+    code: 'NCT02',
+    title: 'Sima vs Maria',
+    category: 'TOPLESS',
+    duration: '11:35',
+    isPreviewScrollable: true,
   }
 ];
 
@@ -689,7 +705,7 @@ export const video_data: Array<Video_data> = video_data_src_all.reverse().map(vi
   return {
     ...video,
     color: 'pink-icon',
-    img: `/assets/img/video/NC${formattedId}.jpg`,
+    img: `/assets/img/video/${video.code ?? `NC${formattedId}`}.jpg`,
     des: video.des ?? '',
     description: video.description ?? function () {
       return <DescriptionComponent id={video.id} duration={video.duration}/>
@@ -711,6 +727,8 @@ export const video_data_blank: Video_data = {
 
 type Video_data_src_all = {
   id: number
+  /** Shown instead of NC plus the id, for example NCT01. */
+  code?: string
   category: Category
   youtubeID?: string
   youtubeID2?: string
