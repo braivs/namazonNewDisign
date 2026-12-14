@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import React from 'react'
+import React, {useMemo} from 'react'
 import {formatNumber} from '@/common/helpers'
 import s from './video-area.module.scss'
 import cn from 'classnames'
@@ -9,6 +9,8 @@ import {Category} from '@/common/types'
 import {useAppSelector} from '@/app/store/store'
 import {videosSelector} from '@/data/video-data/video-data.slice'
 import {videoTitleKey} from '@/data/video-data/video-i18n'
+import {videoPosterSlides} from '@/data/video-data/video-posters'
+import ClubSlider from '@/components/club-slider/club-slider'
 import {useTranslation} from 'react-i18next'
 
 const stylePicker = (category: Category) => {
@@ -28,6 +30,26 @@ const stylePicker = (category: Category) => {
   }
 }
 
+const VideoThumb = ({
+  id,
+  fallback,
+  alt,
+  scrollable,
+}: {
+  id: number
+  fallback: string
+  alt: string
+  scrollable?: boolean
+}) => {
+  const slides = useMemo(() => (scrollable ? videoPosterSlides(id) : []), [id, scrollable])
+
+  if (!scrollable || slides.length < 2) {
+    return <img src={fallback} alt={alt} />
+  }
+
+  return <ClubSlider variant="thumb" slides={slides} alt={alt} />
+}
+
 const VideoArea = () => {
   const {t} = useTranslation('video')
   const {t: tCommon} = useTranslation('common')
@@ -45,7 +67,12 @@ const VideoArea = () => {
               <div key={item.id} className={cn('col-lg-3 col-md-6', s.videoCol)}>
                 <div className={`research-item ${item.color} mb-50p`}>
                   <div className="research-item__thum fix mb-20">
-                    <img src={item.img} alt="research-thumb" />
+                    <VideoThumb
+                      id={item.id}
+                      fallback={item.img}
+                      alt={title}
+                      scrollable={item.isPreviewScrollable}
+                    />
                   </div>
                   <div className={cn('research-item__content', s.researchItemContent)}>
                     <div className={cn(s.previousStyle, stylePicker(item.category))}>

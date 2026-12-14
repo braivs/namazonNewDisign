@@ -50,6 +50,10 @@
   object-fit: cover;
 }
 
+.thumb .slideImg {
+  height: auto;
+}
+
 .indicators {
   display: flex;
   gap: 4px;
@@ -97,7 +101,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .header .indicator {
+  .header .indicator,
+  .thumb .indicator {
     background: rgba(236, 234, 245, 0.3);
 
     &:hover {
@@ -105,7 +110,8 @@
     }
   }
 
-  .header .indicatorActive {
+  .header .indicatorActive,
+  .thumb .indicatorActive {
     background: var(--tp-header-1);
 
     &:hover {

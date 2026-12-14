@@ -652,6 +652,34 @@ const video_data_src_all: Array<Video_data_src_all> = [
     patreonId: 'nc84-rada-vs-2-166667619',
     isPost: true,
     duration: '24:21'
+  },
+  {
+    id: 85,
+    title: 'Alfia vs Maria',
+    category: 'SUBMISSION WRESTLING',
+    duration: '7:30',
+    isPreviewScrollable: true,
+  },
+  {
+    id: 86,
+    title: 'Sima vs Siya',
+    category: 'SUBMISSION WRESTLING',
+    duration: '8:18',
+    isPreviewScrollable: true,
+  },
+  {
+    id: 87,
+    title: 'Rada vs Siya',
+    category: 'SUBMISSION WRESTLING',
+    duration: '10:00',
+    isPreviewScrollable: true,
+  },
+  {
+    id: 88,
+    title: 'Sima vs Siya - fight 2',
+    category: 'SUBMISSION WRESTLING',
+    duration: '20:12',
+    isPreviewScrollable: true,
   }
 ];
 
@@ -699,6 +727,8 @@ type Video_data_src_all = {
   isPost2?: boolean
   /** If true, video page shows poster `img` linking to YouTube instead of an embed. */
   isClickable?: boolean
+  /** If true, the catalog card cycles extra posters (NC86_2, NC86_3, …). Off unless set. */
+  isPreviewScrollable?: boolean
   /** One or more direct MP4 URLs; if several, the video page shows tabs (primary / alternative player). */
   directVideoUrl?: string | string[]
   /** MixedWrestling.Video embed id to render via iframe when set. */
