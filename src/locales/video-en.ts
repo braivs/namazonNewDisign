@@ -418,6 +418,7 @@ export const videoEn = {
   },
   details: {
     purchaseTitleSingle: 'Full video available on Patreon',
+    purchaseInProgress: 'Full video is in progress.',
     purchaseTitleMultiple: 'Both videos available on Patreon',
     purchaseBtnSingle: 'Get {{code}} on Patreon',
     downloadTitle: 'Full video available for free',
@@ -433,6 +434,7 @@ export const videoEn = {
     videoDuration: 'Full video duration {{minutes}} mins.',
     videoDurationExact: 'Full video duration {{duration}} mins.',
     previewAvailableInOneDay: 'The preview will be available in 1 day.',
+    previewInProgress: 'Video preview is in progress.',
     clickToSeeVideo: 'click to see the video',
     clickToSeeVideoYoutube: 'click to see the video on YouTube',
     clickToSeePreviewFacebook: 'Click to watch the preview on Facebook',

@@ -754,6 +754,31 @@ export type Video_data = Video_data_src_all & {
   description: () => React.ReactNode
 }
 
+/** No on-page player and no external preview (YouTube, Facebook, Patreon, “coming soon” line). */
+export function lacksVideoPreview(video: Pick<
+  Video_data,
+  | 'directVideoUrl'
+  | 'mvtubeId'
+  | 'mvtubeId2'
+  | 'youtubeID'
+  | 'youtubeID2'
+  | 'facebookPreview'
+  | 'patreonId'
+  | 'willBeAvailableString'
+>): boolean {
+  const raw = video.directVideoUrl
+  const hasDirect = Array.isArray(raw)
+    ? raw.some((url) => typeof url === 'string' && url.trim() !== '')
+    : typeof raw === 'string' && raw.trim() !== ''
+  if (hasDirect) return false
+  if (video.mvtubeId?.trim() || video.mvtubeId2?.trim()) return false
+  if (video.youtubeID?.trim() || video.youtubeID2?.trim()) return false
+  if (video.facebookPreview?.trim()) return false
+  if (video.patreonId?.trim()) return false
+  if (video.willBeAvailableString?.trim()) return false
+  return true
+}
+
 // todo: v2 after release: remake pictures size for video
 // todo: v2: integrate shop into app
 // todo: v2: fix video previews that is not available

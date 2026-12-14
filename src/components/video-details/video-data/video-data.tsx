@@ -2,7 +2,7 @@ import {Col, Nav, Row} from "react-bootstrap"
 import cn from "classnames"
 import {MyDirectVideo, MyMvTube, MyYouTube} from "@/common/common"
 import React, {useEffect, useMemo, useState} from "react"
-import {Video_data} from "@/data/video-data/video-data"
+import {lacksVideoPreview, Video_data} from "@/data/video-data/video-data"
 import s from './video-data.module.scss'
 import {formatNumber} from "@/common/helpers"
 import sC from '@/common/styles.module.scss'
@@ -218,17 +218,18 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
             )
           }
           {
-            // Free / no-source placeholder: show cover without purchase or external link.
-            !hasDirect &&
-            !hasMvTube &&
-            !willBeAvailableString &&
-            !facebookPreview &&
-            !youtubeID &&
-            !youtubeID2 &&
-            !videoData?.patreonId &&
-            videoData?.img && (
+            // No player and no external preview: cover with the same centered line as the other posters.
+            videoData?.img &&
+            lacksVideoPreview({
+              ...videoData,
+              youtubeID,
+              youtubeID2,
+            }) && (
               <div className={s.youtubeCoverLink}>
                 <img className={s.youtubeCoverImg} src={videoData.img} alt="" />
+                <span className={s.youtubeCoverOverlay}>
+                  <span className={s.youtubeCoverText}>{t('details.previewInProgress')}</span>
+                </span>
               </div>
             )
           }
@@ -302,6 +303,18 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
                   </a>
                 )}
               </div>
+            </div>
+          </Row>
+        )
+      }
+      {
+        !hasPurchase && !hasDownload && Boolean(videoData?.id) && (
+          <Row>
+            <hr/>
+            <div className={s.purchasePanel}>
+              <p className={cn(s.purchaseTitle, s.purchaseTitleOnly)}>
+                {t('details.purchaseInProgress')}
+              </p>
             </div>
           </Row>
         )

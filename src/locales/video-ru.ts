@@ -516,6 +516,7 @@ export const videoRu = {
   },
   details: {
     purchaseTitleSingle: 'Полное видео доступно на Patreon',
+    purchaseInProgress: 'Полное видео готовится.',
     purchaseTitleMultiple: 'Оба видео доступны на Patreon',
     purchaseBtnSingle: 'Приобрести {{code}} на Patreon',
     downloadTitle: 'Полное видео доступно бесплатно',
@@ -533,6 +534,7 @@ export const videoRu = {
     videoDuration_many: 'Полная длительность видео — {{minutes}} минут.',
     videoDurationExact: 'Полная длительность видео — {{duration}} минут.',
     previewAvailableInOneDay: 'Превью будет доступно через 1 день.',
+    previewInProgress: 'Видеопревью готовится.',
     clickToSeeVideo: 'нажмите, чтобы посмотреть видео',
     clickToSeeVideoYoutube: 'нажмите, чтобы посмотреть видео на YouTube',
     clickToSeePreviewFacebook: 'Нажмите, чтобы посмотреть превью на Facebook',
