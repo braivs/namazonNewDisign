@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useEffect, useRef, useState} from 'react'
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {useAppDispatch} from '@/shared/hooks/useAppDispatch'
 import {selected_categorySelector, showToplessSelector, videoActions} from '@/data/video-data/video-data.slice'
@@ -11,12 +11,22 @@ import {useAppSelector} from '@/app/store/store'
 import {useTranslation} from 'react-i18next'
 
 const AGE_KEY = 'namazon-topless-18'
+const SHOW_KEY = 'namazon-topless-show'
 
 const isAdultConfirmed = () => {
   try {
     return sessionStorage.getItem(AGE_KEY) === 'yes'
   } catch {
     return false
+  }
+}
+
+const rememberShowTopless = (show: boolean) => {
+  try {
+    if (show && isAdultConfirmed()) sessionStorage.setItem(SHOW_KEY, 'yes')
+    else sessionStorage.removeItem(SHOW_KEY)
+  } catch {
+    // Private mode can block storage. The checkbox still works until reload.
   }
 }
 
@@ -37,6 +47,7 @@ const BannerVideo = () => {
 
   const openTopless = () => {
     if (isAdultConfirmed()) {
+      rememberShowTopless(true)
       dispatch(videoActions.filterVideos('TOPLESS'))
       return
     }
@@ -45,10 +56,12 @@ const BannerVideo = () => {
 
   const onToggleTopless = () => {
     if (showTopless) {
+      rememberShowTopless(false)
       dispatch(videoActions.setShowTopless(false))
       return
     }
     if (isAdultConfirmed()) {
+      rememberShowTopless(true)
       dispatch(videoActions.setShowTopless(true))
       return
     }
@@ -63,12 +76,23 @@ const BannerVideo = () => {
     }
     const reason = askAge
     setAskAge(null)
+    rememberShowTopless(true)
     if (reason === 'category') {
       dispatch(videoActions.filterVideos('TOPLESS'))
       return
     }
     dispatch(videoActions.setShowTopless(true))
   }
+
+  useLayoutEffect(() => {
+    if (!isAdultConfirmed()) return
+    try {
+      if (sessionStorage.getItem(SHOW_KEY) !== 'yes') return
+    } catch {
+      return
+    }
+    dispatch(videoActions.setShowTopless(true))
+  }, [dispatch])
 
   useEffect(() => {
     if (!askAge) return
