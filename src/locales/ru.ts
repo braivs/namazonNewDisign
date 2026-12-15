@@ -227,7 +227,7 @@ export const ru = {
     },
   },
   footer: {
-    contactPrompt: 'СВЯЖИТЕСЬ С НАМИ',
+    contactPrompt: 'СВЯЖИСЬ С НАМИ',
     usefulLinks: 'Полезные ссылки',
     contactInfo: 'Контакты',
     copyright: '©',
