@@ -655,6 +655,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
   },
   {
     id: 85,
+    mvtubeId: 'F74AIPD49qOLyoU',
     title: 'Alfia vs Maria',
     category: 'SUBMISSION WRESTLING',
     patreonId: 'nc85-alfiya-vs-178336241',
@@ -664,6 +665,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
   },
   {
     id: 86,
+    mvtubeId: 'VPMS62pBJRP3V2L',
     title: 'Sima vs Siya',
     category: 'SUBMISSION WRESTLING',
     patreonId: 'nc86-sima-vs-178337840',
@@ -673,6 +675,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
   },
   {
     id: 87,
+    mvtubeId: 'TE9YcUTM2gUb5EB',
     title: 'Rada vs Siya',
     category: 'SUBMISSION WRESTLING',
     patreonId: 'nc87-rada-vs-178335820',
@@ -682,6 +685,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
   },
   {
     id: 88,
+    mvtubeId: 'e538DYkGPKjvANY',
     title: 'Sima vs Siya - fight 2',
     category: 'SUBMISSION WRESTLING',
     patreonId: 'nc88-sima-vs-178349194',
@@ -693,6 +697,7 @@ const video_data_src_all: Array<Video_data_src_all> = [
   {
     id: 1001,
     code: 'NCT01',
+    mvtubeId: '8TOTgSxOH6rEyiN',
     title: 'Sima vs Siya',
     category: 'TOPLESS',
     patreonId: 'nct01-sima-vs-178351929',
