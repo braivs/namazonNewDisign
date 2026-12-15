@@ -1,4 +1,13 @@
-export const ARTICLE_SLUGS = ['august-update', 'july-update', 'june-update', 'submission', 'mix', 'mma'] as const
+export const ARTICLE_SLUGS = [
+  'december-update',
+  'december-topless',
+  'august-update',
+  'july-update',
+  'june-update',
+  'submission',
+  'mix',
+  'mma',
+] as const
 
 export type ArticleSlug = (typeof ARTICLE_SLUGS)[number]
 

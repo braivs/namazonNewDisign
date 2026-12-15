@@ -1,4 +1,6 @@
 import type {FC} from 'react'
+import {DecemberUpdateDesc} from '@/data/articles-description/decemberUpdateDesc'
+import {DecemberToplessDesc} from '@/data/articles-description/decemberToplessDesc'
 import {AugustUpdateDesc} from '@/data/articles-description/augustUpdateDesc'
 import {JulyUpdateDesc} from '@/data/articles-description/julyUpdateDesc'
 import {JuneUpdateDesc} from '@/data/articles-description/juneUpdateDesc'
@@ -11,6 +13,8 @@ export type {ArticleSlug} from '@/data/articles/articles-data'
 export {ARTICLE_SLUGS, isArticleSlug} from '@/data/articles/articles-data'
 
 export const ARTICLE_MAP: Record<ArticleSlug, FC> = {
+  'december-update': DecemberUpdateDesc,
+  'december-topless': DecemberToplessDesc,
   'august-update': AugustUpdateDesc,
   'july-update': JulyUpdateDesc,
   'june-update': JuneUpdateDesc,

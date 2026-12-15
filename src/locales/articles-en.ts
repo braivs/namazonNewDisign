@@ -1,4 +1,20 @@
 export const articlesEn = {
+  'december-update': {
+    title: 'December update',
+    items: [
+      'Added four new submission wrestling videos: Alfia vs Maria, Sima vs Siya, Rada vs Siya, and Sima vs Siya, fight 2. Previews are already on the Video page.',
+      'Full videos are still in progress.',
+    ],
+  },
+  'december-topless': {
+    title: 'December topless update',
+    items: [
+      'Opened a Topless category. The first time you open it, the site asks if you are 18 or older.',
+      'Added two topless videos: Sima vs Siya and Sima vs Maria. Previews are already on the Video page.',
+      'They stay out of All categories until you check “Show topless videos”.',
+      'Full videos are still in progress.',
+    ],
+  },
   'august-update': {
     title: 'August update',
     items: [
