@@ -78,7 +78,7 @@ export const en = {
       'december-update': {
         title: 'December update',
         excerpt:
-          '- Added four new submission wrestling videos: Alfia vs Maria, Sima vs Siya, Rada vs Siya, and Sima vs Siya, fight 2. Previews are already on the Video page.\n- Full videos...',
+          '- Added four new submission wrestling videos: Alfia vs Maria, Sima vs Siya, Rada vs Siya, and Sima vs Siya, fight 2. Previews are already on the Video page.\n- Full videos are on Patreon.',
       },
       'december-topless': {
         title: 'December topless update',
