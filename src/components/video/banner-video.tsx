@@ -15,7 +15,7 @@ const SHOW_KEY = 'namazon-topless-show'
 
 const isAdultConfirmed = () => {
   try {
-    return sessionStorage.getItem(AGE_KEY) === 'yes'
+    return localStorage.getItem(AGE_KEY) === 'yes'
   } catch {
     return false
   }
@@ -23,8 +23,8 @@ const isAdultConfirmed = () => {
 
 const rememberShowTopless = (show: boolean) => {
   try {
-    if (show && isAdultConfirmed()) sessionStorage.setItem(SHOW_KEY, 'yes')
-    else sessionStorage.removeItem(SHOW_KEY)
+    if (show && isAdultConfirmed()) localStorage.setItem(SHOW_KEY, 'yes')
+    else localStorage.removeItem(SHOW_KEY)
   } catch {
     // Private mode can block storage. The checkbox still works until reload.
   }
@@ -70,7 +70,7 @@ const BannerVideo = () => {
 
   const confirmAge = () => {
     try {
-      sessionStorage.setItem(AGE_KEY, 'yes')
+      localStorage.setItem(AGE_KEY, 'yes')
     } catch {
       // Private mode can block storage. The list still opens for this click.
     }
@@ -87,7 +87,7 @@ const BannerVideo = () => {
   useLayoutEffect(() => {
     if (!isAdultConfirmed()) return
     try {
-      if (sessionStorage.getItem(SHOW_KEY) !== 'yes') return
+      if (localStorage.getItem(SHOW_KEY) !== 'yes') return
     } catch {
       return
     }
