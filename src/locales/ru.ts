@@ -250,7 +250,7 @@ export const ru = {
         title: 'Fresh pack',
         price: '$28 / месяц',
         description:
-          'Доступ к 5 новым видео (NC75, NC76 и NC80-NC82), не входящим в пакет Video access.',
+          'Доступ к 5 новым видео, не входящим в пакет Video access.',
       },
       videoAccess: {
         title: 'Video access',
@@ -266,6 +266,7 @@ export const ru = {
       },
     },
     joinOnPatreon: 'Присоединиться на Patreon',
+    includedClips: 'Клипы в паке · {{count}}',
   },
   memory: {
     vladimirUstimov: {

@@ -204,7 +204,7 @@ export const en = {
         title: 'Fresh pack',
         price: '$28 / month',
         description:
-          'Access to 5 new videos (NC75, NC76, and NC80–NC82) not included in the Video Access tier.',
+          'Access to 5 new videos not included in the Video Access tier.',
       },
       videoAccess: {
         title: 'Video access',
@@ -220,6 +220,7 @@ export const en = {
       },
     },
     joinOnPatreon: 'Join on Patreon',
+    includedClips: 'Included clips · {{count}}',
   },
   memory: {
     vladimirUstimov: {
