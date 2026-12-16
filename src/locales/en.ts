@@ -213,9 +213,10 @@ export const en = {
           'Access to all Namazon Club videos from the beginning up to NC74 <em>except Siya\'s exclusive series</em>.',
       },
       siyaPack: {
-        title: 'Siya pack',
+        title: 'Siya & friends',
         price: '$43 / month',
-        description: "Siya's exclusive 10-video series: NC83, NC84, NC60–NC64 and NC77–NC79.",
+        description:
+          "Siya's exclusive series. This pack is the clips with Siya's logo up top. Namazon collaborations with Siya and her friends. Girl vs girl and mixed.",
       },
     },
     joinOnPatreon: 'Join on Patreon',
