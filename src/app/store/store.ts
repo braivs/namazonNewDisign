@@ -10,6 +10,18 @@ export const store = configureStore({
       girls: girlsReducer,
       competitions: competitionsReducer,
     },
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        serializableCheck: {
+          // Catalog records keep a description() renderer. It is not an action payload.
+          ignoredPaths: [
+            'videos.videos',
+            'videos.filtered_videos',
+            'competitions.competitions',
+            'competitions.filtered_competitions',
+          ],
+        },
+      }),
   })
 
 
