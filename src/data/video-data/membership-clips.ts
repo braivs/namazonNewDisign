@@ -8,10 +8,11 @@ export type MembershipTierId = (typeof membershipTierIds)[number]
 const FRESH_CLIP_IDS = new Set([75, 76, 80, 81, 82])
 
 /**
- * Siya & friends: NC60–NC64, NC77–NC79, NC83, NC84.
+ * Siya & friends: NC60–NC64, NC77–NC79, NC83–NC88.
  * NC60–NC64 are the part of that series excluded from Video access.
+ * NC85–NC88 are the girl vs girl clips.
  */
-const SIYA_CLIP_IDS = new Set([60, 61, 62, 63, 64, 77, 78, 79, 83, 84])
+const SIYA_CLIP_IDS = new Set([60, 61, 62, 63, 64, 77, 78, 79, 83, 84, 85, 86, 87, 88])
 
 /** Newest first, same order as the video catalog. */
 export function membershipClips(tier: MembershipTierId): Video_data[] {
