@@ -212,19 +212,11 @@ export const en = {
         description:
           'Access to all Namazon Club videos from the beginning up to NC74 <em>except Siya\'s exclusive series</em>.',
       },
-      mixedPack: {
-        title: 'Siya vs friends',
-        subtitle: 'mixed',
+      siyaPack: {
+        title: 'Siya & friends',
         price: '$43 / month',
         description:
-          "Mixed wrestling clips with Siya's logo up top. Namazon collaborations with Siya and her friends.",
-      },
-      femalesPack: {
-        title: 'Siya vs friends',
-        subtitle: 'females',
-        price: '',
-        description:
-          "Girl vs girl clips with Siya's logo up top. Namazon collaborations with Siya and her friends.",
+          "Siya's exclusive series. This pack is the clips with Siya's logo up top. Namazon collaborations with Siya and her friends. Girl vs girl and mixed.",
       },
     },
     joinOnPatreon: 'Join on Patreon',

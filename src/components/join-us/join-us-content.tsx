@@ -18,15 +18,10 @@ const JoinUsContent = () => {
       <div className="container">
         <div className="row justify-content-center g-4">
           {membershipTierIds.map((tierId) => (
-            <div key={tierId} className="col-lg-6 col-md-6 col-12">
+            <div key={tierId} className="col-lg-4 col-md-6 col-12">
               <article className={s.membershipCard}>
                 <h3 className={s.membershipTitle}>{t(`tiers.${tierId}.title`)}</h3>
-                {t(`tiers.${tierId}.subtitle`, {defaultValue: ''}) ? (
-                  <p className={s.membershipSubtitle}>{t(`tiers.${tierId}.subtitle`)}</p>
-                ) : null}
-                {t(`tiers.${tierId}.price`) ? (
-                  <p className={s.membershipPrice}>{t(`tiers.${tierId}.price`)}</p>
-                ) : null}
+                <p className={s.membershipPrice}>{t(`tiers.${tierId}.price`)}</p>
                 <p className={s.membershipText}>
                   <Trans
                     i18nKey={`joinUs:tiers.${tierId}.description`}

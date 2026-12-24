@@ -25,17 +25,6 @@
   }
 }
 
-.membershipSubtitle {
-  color: #6c6a80;
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: -0.15rem 0 0.55rem;
-
-  @media (prefers-color-scheme: dark) {
-    color: var(--tp-text-2);
-  }
-}
-
 .membershipPrice {
   color: #6c6a80;
   font-size: 1.05rem;

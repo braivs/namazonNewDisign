@@ -258,19 +258,11 @@ export const ru = {
         description:
           'Доступ ко всем видео клуба Намазон с самого начала до NC74, <em>за исключением эксклюзивной серии Сии </em>.',
       },
-      mixedPack: {
-        title: 'Siya vs friends',
-        subtitle: 'mixed',
+      siyaPack: {
+        title: 'Siya & friends',
         price: '$43 / месяц',
         description:
-          'Миксовая борьба парней и девушек. Ролики с логотипом Сии сверху. Коллаборация Namazon с Сией и её подругами.',
-      },
-      femalesPack: {
-        title: 'Siya vs friends',
-        subtitle: 'females',
-        price: '',
-        description:
-          'Только девушка с девушкой. Ролики с логотипом Сии сверху. Коллаборация Namazon с Сией и её подругами.',
+          'Эксклюзивная серия Сии. Этот пак включает ролики с логотипом Сии сверху. Коллаборация Namazon с Сией и её подругами. Женские поединки и миксы.',
       },
     },
     joinOnPatreon: 'Присоединиться на Patreon',
