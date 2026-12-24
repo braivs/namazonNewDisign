@@ -8,8 +8,9 @@ import Link from 'next/link'
 import React from 'react'
 import {useTranslation} from 'react-i18next'
 
-const BannerArticle = () => {
-  const {t} = useTranslation('banner')
+const BannerArticle = ({article}: {article: string}) => {
+  const {t} = useTranslation(['banner', 'articles'])
+  const heading = t(`articles:${article}.title`, {defaultValue: t('banner:article.title')})
 
   return (
     <section
@@ -26,7 +27,7 @@ const BannerArticle = () => {
                 <FontAwesomeIcon icon={faArrowLeft} />
                 <span className={sC.return}>{t('article.back')}</span>
               </Link>
-              <h2 className={cn(sC.selectedCategory, 'tp-breadcrumb__title')}>{t('article.title')}</h2>
+              <h2 className={cn(sC.selectedCategory, 'tp-breadcrumb__title')}>{heading}</h2>
             </div>
           </div>
         </div>

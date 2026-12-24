@@ -116,3 +116,35 @@
         }
     }
 }
+
+.stickyBuy {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .withStickyBuy {
+        padding-bottom: 84px;
+    }
+
+    .stickyBuy {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        justify-content: center;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 -8px 24px rgba(23, 17, 81, 0.12);
+
+        .purchaseBtn {
+            width: min(420px, 100%);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            background: rgba(15, 14, 26, 0.96);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+        }
+    }
+}

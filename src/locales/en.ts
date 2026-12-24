@@ -81,9 +81,9 @@ export const en = {
           '- Added four new submission wrestling videos: Alfia vs Maria, Sima vs Siya, Rada vs Siya, and Sima vs Siya, fight 2. Previews are already on the Video page.\n- Full videos are on Patreon.',
       },
       'december-topless': {
-        title: 'December topless update',
+        title: 'Two New Matches. Three Fighters. One New Category.',
         excerpt:
-          '- Opened a Topless category. The first time you open it, the site asks if you are 18 or older.\n- Added two topless videos: Sima vs Siya and Sima vs Maria...',
+          'Sima vs Siya and Sima vs Maria. Free previews are on the site. Full matches are on Patreon.',
       },
       'august-update': {
         title: 'August update',
@@ -220,7 +220,9 @@ export const en = {
       },
     },
     joinOnPatreon: 'Join on Patreon',
+    joinFor: 'Join for {{price}}',
     includedClips: 'Included clips · {{count}}',
+    packMeta: '{{count}} clips',
   },
   memory: {
     vladimirUstimov: {

@@ -6,9 +6,8 @@ import {Trans, useTranslation} from 'react-i18next'
 import {formatNumber, videoPublicSlug} from '@/common/helpers'
 import {videoTitleKey} from '@/data/video-data/video-i18n'
 import {membershipClips, membershipTierIds, type MembershipTierId} from '@/data/video-data/membership-clips'
+import {PATREON_MEMBERSHIP_URL} from '@/data/video-data/patreon-url'
 import s from './join-us.module.scss'
-
-const PATREON_MEMBERSHIP_URL = 'https://www.patreon.com/c/namazon/membership'
 
 const JoinUsContent = () => {
   const {t} = useTranslation('joinUs')
@@ -28,6 +27,7 @@ const JoinUsContent = () => {
                     components={{em: <em />}}
                   />
                 </p>
+                <PackMeta tierId={tierId} />
                 <MembershipClips tierId={tierId} />
                 <a
                   className={s.membershipLink}
@@ -35,7 +35,7 @@ const JoinUsContent = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t('joinOnPatreon')}
+                  {t('joinFor', {price: t(`tiers.${tierId}.price`)})}
                 </a>
               </article>
             </div>
@@ -44,6 +44,13 @@ const JoinUsContent = () => {
       </div>
     </section>
   )
+}
+
+const PackMeta = ({tierId}: {tierId: MembershipTierId}) => {
+  const {t} = useTranslation('joinUs')
+  const clips = membershipClips(tierId)
+
+  return <p className={s.membershipMeta}>{t('packMeta', {count: clips.length})}</p>
 }
 
 const MembershipClips = ({tierId}: {tierId: MembershipTierId}) => {

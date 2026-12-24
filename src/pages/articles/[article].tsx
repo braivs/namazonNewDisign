@@ -11,7 +11,7 @@ type PageProps = {
 function ArticlePage({article}: PageProps) {
   return (
     <Wrapper>
-      <SEO pageTitleKey="article" />
+      <SEO articleSlug={isArticleSlug(article) ? article : undefined} />
       <Article article={article} />
     </Wrapper>
   )

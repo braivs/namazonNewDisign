@@ -12,7 +12,7 @@ export default function Article({article}: Props) {
   return (
     <>
       <HeaderTwo />
-      <BannerArticle />
+      <BannerArticle article={article} />
       <section className="shop-area pt-70 pb-70">
         <div className="container">
           <ArticleContent article={article} />
