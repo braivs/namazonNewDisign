@@ -3,7 +3,7 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {useAppDispatch} from '@/shared/hooks/useAppDispatch'
-import {selected_categorySelector, showToplessSelector, videoActions} from '@/data/video-data/video-data.slice'
+import {searchQuerySelector, selected_categorySelector, showToplessSelector, videoActions} from '@/data/video-data/video-data.slice'
 import cn from 'classnames'
 import sC from '@/common/styles.module.scss'
 import s from './banner-video.module.scss'
@@ -38,6 +38,7 @@ const BannerVideo = () => {
 
   const selected_category = useAppSelector(selected_categorySelector)
   const showTopless = useAppSelector(showToplessSelector)
+  const searchQuery = useAppSelector(searchQuerySelector)
 
   const onAll = () => dispatch(videoActions.allVideos())
   const onWrestling = () => dispatch(videoActions.filterVideos('SUBMISSION WRESTLING'))
@@ -176,6 +177,15 @@ const BannerVideo = () => {
             <label className={s.showTopless}>
               <input type="checkbox" checked={showTopless} onChange={onToggleTopless} />
               {t('video.showTopless')}
+            </label>
+            <label className={s.search}>
+              <span className={s.searchLabel}>{t('video.searchPlaceholder')}</span>
+              <input
+                type="search"
+                value={searchQuery}
+                placeholder={t('video.searchPlaceholder')}
+                onChange={(event) => dispatch(videoActions.setSearchQuery(event.target.value))}
+              />
             </label>
           </div>
         </div>

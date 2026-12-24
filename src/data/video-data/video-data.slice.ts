@@ -14,6 +14,7 @@ const initialState: VideoState = {
   filtered_videos: visibleVideos(video_data, 'ALL', false),
   selected_category: 'ALL',
   showTopless: false,
+  searchQuery: '',
 }
 
 const videosSlice = createSlice ({
@@ -36,21 +37,26 @@ const videosSlice = createSlice ({
       }
       state.filtered_videos = visibleVideos(state.videos, state.selected_category, state.showTopless)
     },
+    setSearchQuery(state, action: PayloadAction<string>) {
+      state.searchQuery = action.payload
+    },
   },
   selectors: {
     videosSelector: state => state.filtered_videos,
     selected_categorySelector: state => state.selected_category,
     showToplessSelector: state => state.showTopless,
+    searchQuerySelector: state => state.searchQuery,
   }
 })
 
 export const videoActions = videosSlice.actions
 export const videoReducer = videosSlice.reducer
-export const { videosSelector, selected_categorySelector, showToplessSelector } = videosSlice.selectors
+export const { videosSelector, selected_categorySelector, showToplessSelector, searchQuerySelector } = videosSlice.selectors
 
 type VideoState = {
   videos: Array<Video_data>
   filtered_videos: Array<Video_data>
   selected_category: Category
   showTopless: boolean
+  searchQuery: string
 }

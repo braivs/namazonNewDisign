@@ -8,6 +8,7 @@ import {formatNumber} from "@/common/helpers"
 import sC from '@/common/styles.module.scss'
 import {videoTitleKey} from '@/data/video-data/video-i18n'
 import {patreonUrlForVideo} from '@/data/video-data/patreon-url'
+import {fighterNames} from '@/data/video-data/related-videos'
 import RelatedVideos from '@/components/video-details/related-videos'
 import ToplessAgeGate from '@/components/video/topless-age-gate'
 import {useTranslation} from 'react-i18next'
@@ -67,9 +68,14 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
   }
 
   const page = (
-    <div className={cn(sC.compArticlesVideoGirl, hasPurchase && s.withStickyBuy)}>
+    <div className={sC.compArticlesVideoGirl}>
       <h3>{videoCode}</h3>
       <h4>{title}</h4>
+      {videoData && /\svs\s/i.test(videoData.title) && (
+        <p className={s.fighters}>
+          {t('details.fighters')}: {fighterNames(videoData.title).join(', ')}
+        </p>
+      )}
       <Row>
         <Col
           className={cn(
@@ -335,18 +341,6 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
         )
       }
       {videoData && videoData.id !== 0 && <RelatedVideos video={videoData} />}
-      {hasPurchase && (
-        <div className={s.stickyBuy}>
-          <a
-            className={s.purchaseBtn}
-            href={primaryPatreonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('details.stickyPatreon')}
-          </a>
-        </div>
-      )}
     </div>
   )
 

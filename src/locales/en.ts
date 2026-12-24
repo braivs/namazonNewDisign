@@ -48,6 +48,8 @@ export const en = {
       ageYes: 'Yes, I am 18+',
       ageNo: 'No',
       showTopless: 'Show topless videos',
+      searchPlaceholder: 'Search videos',
+      searchEmpty: 'No videos match this search.',
       free: 'Free videos',
       back: 'All categories',
       details: 'Video details',
@@ -74,6 +76,15 @@ export const en = {
   },
   home: {
     allArticles: 'All articles',
+    latestRelease: 'Latest release',
+    latestReleaseText: 'Watch the free preview on the site. The full match is on Patreon.',
+    watchPreview: 'Watch preview',
+    latestVideos: 'Latest videos',
+    seeAllVideos: 'See all videos',
+    latestNews: 'Latest news',
+    clubTitle: 'Namazon Club memberships',
+    clubText: 'Compare the packs, see which clips are included, and join on Patreon.',
+    clubButton: 'Explore membership plans',
     cards: {
       'december-update': {
         title: 'December update',
@@ -199,6 +210,9 @@ export const en = {
     reddit: 'Reddit',
   },
   joinUs: {
+    introTitle: 'How Namazon Club memberships work',
+    introText: 'Memberships are hosted on Patreon. Each pack below lists the clips it includes.',
+    introHow: 'Choose a pack, open Patreon, and subscribe there. Full videos from the shop can also be bought one by one.',
     tiers: {
       freshPack: {
         title: 'Fresh pack',

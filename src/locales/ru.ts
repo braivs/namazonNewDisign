@@ -65,6 +65,8 @@ export const ru = {
       ageYes: 'Да, мне есть 18',
       ageNo: 'Нет',
       showTopless: 'Показывать топлес видео',
+      searchPlaceholder: 'Поиск видео',
+      searchEmpty: 'По этому запросу видео не нашлось.',
       free: 'Бесплатные видео',
       back: 'Все категории',
       details: 'Видео',
@@ -91,6 +93,15 @@ export const ru = {
   },
   home: {
     allArticles: 'Все статьи',
+    latestRelease: 'Новый релиз',
+    latestReleaseText: 'Бесплатное превью уже на сайте. Полный поединок на Patreon.',
+    watchPreview: 'Смотреть превью',
+    latestVideos: 'Последние видео',
+    seeAllVideos: 'Все видео',
+    latestNews: 'Новости',
+    clubTitle: 'Подписки Namazon Club',
+    clubText: 'Сравни паки, посмотри какие клипы входят, и подпишись на Patreon.',
+    clubButton: 'Смотреть варианты подписки',
     cards: {
       'december-update': {
         title: 'Декабрьское обновление',
@@ -245,6 +256,9 @@ export const ru = {
     reddit: 'Reddit',
   },
   joinUs: {
+    introTitle: 'Как устроены подписки Namazon Club',
+    introText: 'Подписки оформляются на Patreon. У каждого пака ниже видно, какие клипы в него входят.',
+    introHow: 'Выбери пак, открой Patreon и подпишись там. Полные ролики из магазина можно купить и по одному.',
     tiers: {
       freshPack: {
         title: 'Fresh pack',

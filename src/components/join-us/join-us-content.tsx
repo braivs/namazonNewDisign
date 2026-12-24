@@ -15,6 +15,11 @@ const JoinUsContent = () => {
   return (
     <section className="contact-area pt-130 pb-115">
       <div className="container">
+        <div className={s.intro}>
+          <h3 className={s.introTitle}>{t('introTitle')}</h3>
+          <p className={s.introText}>{t('introText')}</p>
+          <p className={s.introText}>{t('introHow')}</p>
+        </div>
         <div className="row justify-content-center g-4">
           {membershipTierIds.map((tierId) => (
             <div key={tierId} className="col-lg-4 col-md-6 col-12">

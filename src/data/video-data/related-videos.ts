@@ -1,6 +1,6 @@
 import {video_data, type Video_data} from '@/data/video-data/video-data'
 
-function fighterNames(title: string): string[] {
+export function fighterNames(title: string): string[] {
   return title
     .replace(/\s+-\s+fight\s+\d+$/i, '')
     .split(/\s+vs\s+/i)

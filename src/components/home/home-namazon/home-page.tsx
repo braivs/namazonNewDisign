@@ -1,6 +1,8 @@
 'use client'
 
 import HomeArticleCard from '@/components/home/home-namazon/home-article-card'
+import HomeClubCta from '@/components/home/home-namazon/home-club-cta'
+import HomeLatestVideos from '@/components/home/home-namazon/home-latest-videos'
 import {HOME_CARDS_INITIAL_VISIBLE, home_cards} from '@/data/home/home-cards-data'
 import cn from 'classnames'
 import React, {useState} from 'react'
@@ -14,25 +16,30 @@ export default function HomePage() {
   const hasMoreCards = home_cards.length > HOME_CARDS_INITIAL_VISIBLE
 
   return (
-    <section className={s.home}>
-      <div className="container">
-        <div className="row">
-          {visibleCards.map((card) => (
-            <div key={card.id} className="col-lg-4 col-md-6">
-              <div className={s.cardWrap}>
-                <HomeArticleCard card={card}/>
+    <>
+      <HomeLatestVideos />
+      <section className={s.home}>
+        <div className="container">
+          <h3 className={s.newsTitle}>{t('latestNews')}</h3>
+          <div className="row">
+            {visibleCards.map((card) => (
+              <div key={card.id} className="col-lg-4 col-md-6">
+                <div className={s.cardWrap}>
+                  <HomeArticleCard card={card}/>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-        {hasMoreCards && !showAll && (
-          <div className={s.showAllWrap}>
-            <button type="button" className={cn('tp-btn', s.showAllBtn)} onClick={() => setShowAll(true)}>
-              {t('allArticles')}
-            </button>
+            ))}
           </div>
-        )}
-      </div>
-    </section>
+          {hasMoreCards && !showAll && (
+            <div className={s.showAllWrap}>
+              <button type="button" className={cn('tp-btn', s.showAllBtn)} onClick={() => setShowAll(true)}>
+                {t('allArticles')}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+      <HomeClubCta />
+    </>
   )
 }

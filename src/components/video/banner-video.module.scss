@@ -1,3 +1,32 @@
+.search {
+  display: block;
+  width: min(360px, 100%);
+  margin-top: 18px;
+}
+
+.searchLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: rgba(8, 6, 24, 0.35);
+  color: #fff;
+  font-size: 16px;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .showTopless {
   display: flex;
   align-items: center;
