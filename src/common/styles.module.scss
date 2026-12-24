@@ -23,6 +23,11 @@
         }
     }
 
+    a:global(.articleVideoBtn),
+    a:global(.articleVideoBtn):hover {
+        color: #fff;
+    }
+
     /* Theme reset strips list bullets globally; restore for article prose */
     ul {
         list-style-type: disc;

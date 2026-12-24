@@ -38,12 +38,14 @@ const VideoThumb = ({
   fallback,
   alt,
   scrollable,
+  href,
 }: {
   id: number
   posterCode?: string
   fallback: string
   alt: string
   scrollable?: boolean
+  href: string
 }) => {
   const slides = useMemo(
     () => (scrollable ? videoPosterSlides(id, posterCode) : []),
@@ -51,10 +53,14 @@ const VideoThumb = ({
   )
 
   if (!scrollable || slides.length < 2) {
-    return <img src={fallback} alt={alt} />
+    return (
+      <Link href={href} className={s.thumbLink}>
+        <img src={fallback} alt={alt} />
+      </Link>
+    )
   }
 
-  return <ClubSlider variant="thumb" slides={slides} alt={alt} />
+  return <ClubSlider variant="thumb" slides={slides} alt={alt} href={href} />
 }
 
 const VideoArea = () => {
@@ -69,6 +75,7 @@ const VideoArea = () => {
           {videos.map((item) => {
             const categoryLabel = t(`categories.${item.category}`, {defaultValue: item.category})
             const title = t(`titles.${videoTitleKey(item.id)}`, {defaultValue: item.title})
+            const href = `/video/${videoPublicSlug(item)}`
 
             return (
               <div key={item.id} className={cn('col-lg-3 col-md-6', s.videoCol)}>
@@ -80,6 +87,7 @@ const VideoArea = () => {
                       fallback={item.img}
                       alt={title}
                       scrollable={item.isPreviewScrollable}
+                      href={href}
                     />
                   </div>
                   <div className={cn('research-item__content', s.researchItemContent)}>
@@ -87,10 +95,10 @@ const VideoArea = () => {
                       {categoryLabel} - {item.code ?? `NC${item.id}`}
                     </div>
                     <h4 className="research-item__title mb-20" style={{fontSize: '19px'}}>
-                      <Link href={`/video/${videoPublicSlug(item)}`}>{title}</Link>
+                      <Link href={href}>{title}</Link>
                     </h4>
                     {item.des ? <p>{item.des}</p> : null}
-                    <Link href={`/video/${videoPublicSlug(item)}`} className="research-item__btn">
+                    <Link href={href} className="research-item__btn">
                       {tCommon('readMore')}
                     </Link>
                   </div>

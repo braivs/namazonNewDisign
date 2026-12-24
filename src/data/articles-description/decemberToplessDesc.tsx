@@ -3,6 +3,7 @@
 import imgMain from 'public/assets/img/December_2026_topless_update.jpg'
 import sC from '@/common/styles.module.scss'
 import ArticleTitleRow from '@/components/articles/article-title-row'
+import ArticleVideoLink from '@/components/articles/article-video-link'
 import cn from 'classnames'
 import Image from 'next/image'
 import {Col} from 'react-bootstrap'
@@ -26,9 +27,11 @@ export const DecemberToplessDesc: React.FC = () => {
           style={{width: '80%', height: 'auto', maxWidth: '100%'}}
         />
       </Col>
-      {items.map((item) => (
-        <p key={item}>- {item}</p>
-      ))}
+      <ArticleVideoLink>
+        {items.map((item) => (
+          <p key={item}>- {item}</p>
+        ))}
+      </ArticleVideoLink>
     </>
   )
 }

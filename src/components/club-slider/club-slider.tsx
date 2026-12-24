@@ -1,4 +1,5 @@
 import cn from 'classnames'
+import Link from 'next/link'
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Carousel} from 'react-bootstrap'
 import {useLocale} from '@/hooks/use-locale'
@@ -35,9 +36,11 @@ type ClubSliderProps = {
   /** Poster frames for a clip card. Header and footer ignore this and use their own slides. */
   slides?: readonly string[]
   alt?: string
+  /** When set, a click on the poster opens this page. Slide bars stay separate. */
+  href?: string
 }
 
-const ClubSlider = ({variant, interval, slides: slidesProp, alt}: ClubSliderProps) => {
+const ClubSlider = ({variant, interval, slides: slidesProp, alt, href}: ClubSliderProps) => {
   const [locale] = useLocale()
   const [activeIndex, setActiveIndex] = useState(0)
   const [frameState, setFrameState] = useState<FrameStatus[]>([])
@@ -109,6 +112,47 @@ const ClubSlider = ({variant, interval, slides: slidesProp, alt}: ClubSliderProp
     return null
   }
 
+  const carousel = (
+    <Carousel
+      key={variant === 'footer' ? 'footer' : isThumb ? slidesKey : locale}
+      fade
+      // Null disables Bootstrap autoplay; the effect above owns thumb timing.
+      interval={isThumb ? null : autoplayMs}
+      keyboard={!isThumb}
+      controls={false}
+      indicators={false}
+      touch={false}
+      activeIndex={activeIndex}
+      onSelect={setActiveIndex}
+    >
+      {slides.map((src, index) => {
+        // No src until the cover has settled, otherwise the browser fetches every frame at once.
+        const showFrame = !isThumb || index === 0 || firstSettled
+        return (
+          <Carousel.Item key={`${src}-${index}`}>
+            {showFrame ? (
+              <img
+                ref={(img) => {
+                  if (!isThumb || !img?.complete) {
+                    return
+                  }
+                  markFrame(index, img.naturalWidth > 0 ? 'loaded' : 'failed')
+                }}
+                src={src}
+                alt={alt ? `${alt} ${index + 1}` : `Namazon Club slide ${index + 1}`}
+                className={s.slideImg}
+                // Extras load while the cover is still on screen, but yield to other cards' first images.
+                fetchPriority={isThumb && index > 0 ? 'low' : undefined}
+                onLoad={isThumb ? () => markFrame(index, 'loaded') : undefined}
+                onError={isThumb ? () => markFrame(index, 'failed') : undefined}
+              />
+            ) : null}
+          </Carousel.Item>
+        )
+      })}
+    </Carousel>
+  )
+
   return (
     <div
       className={cn(
@@ -120,44 +164,13 @@ const ClubSlider = ({variant, interval, slides: slidesProp, alt}: ClubSliderProp
       )}
     >
       <div className={s.slider}>
-        <Carousel
-          key={variant === 'footer' ? 'footer' : isThumb ? slidesKey : locale}
-          fade
-          // Null disables Bootstrap autoplay; the effect above owns thumb timing.
-          interval={isThumb ? null : autoplayMs}
-          keyboard={!isThumb}
-          controls={false}
-          indicators={false}
-          touch={false}
-          activeIndex={activeIndex}
-          onSelect={setActiveIndex}
-        >
-          {slides.map((src, index) => {
-            // No src until the cover has settled, otherwise the browser fetches every frame at once.
-            const showFrame = !isThumb || index === 0 || firstSettled
-            return (
-              <Carousel.Item key={`${src}-${index}`}>
-                {showFrame ? (
-                  <img
-                    ref={(img) => {
-                      if (!isThumb || !img?.complete) {
-                        return
-                      }
-                      markFrame(index, img.naturalWidth > 0 ? 'loaded' : 'failed')
-                    }}
-                    src={src}
-                    alt={alt ? `${alt} ${index + 1}` : `Namazon Club slide ${index + 1}`}
-                    className={s.slideImg}
-                    // Extras load while the cover is still on screen, but yield to other cards' first images.
-                    fetchPriority={isThumb && index > 0 ? 'low' : undefined}
-                    onLoad={isThumb ? () => markFrame(index, 'loaded') : undefined}
-                    onError={isThumb ? () => markFrame(index, 'failed') : undefined}
-                  />
-                ) : null}
-              </Carousel.Item>
-            )
-          })}
-        </Carousel>
+        {href ? (
+          <Link href={href} className={s.thumbLink} aria-label={alt}>
+            {carousel}
+          </Link>
+        ) : (
+          carousel
+        )}
       </div>
       <div className={s.indicators}>
         {slides.map((src, index) =>

@@ -1,4 +1,5 @@
 export const articlesRu = {
+  goToVideo: 'К видео',
   'december-update': {
     title: 'Декабрьское обновление',
     items: [

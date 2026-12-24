@@ -54,6 +54,12 @@
   height: auto;
 }
 
+.thumbLink {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
 .indicators {
   display: flex;
   gap: 4px;

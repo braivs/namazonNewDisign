@@ -1,4 +1,5 @@
 export const articlesEn = {
+  goToVideo: 'Go to video',
   'december-update': {
     title: 'December update',
     items: [

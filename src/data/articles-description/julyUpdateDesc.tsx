@@ -4,6 +4,7 @@ import imgMain from 'public/assets/img/Jule_2026_4parts.jpg'
 import imgSecondary from 'public/assets/img/Jule_2026_3parts.jpg'
 import sC from '@/common/styles.module.scss'
 import ArticleTitleRow from '@/components/articles/article-title-row'
+import ArticleVideoLink from '@/components/articles/article-video-link'
 import cn from 'classnames'
 import Image from 'next/image'
 import React from 'react'
@@ -37,9 +38,11 @@ export const JulyUpdateDesc: React.FC = () => {
           />
         </div>
       </div>
-      {items.map((item) => (
-        <p key={item}>- {item}</p>
-      ))}
+      <ArticleVideoLink>
+        {items.map((item) => (
+          <p key={item}>- {item}</p>
+        ))}
+      </ArticleVideoLink>
     </>
   )
 }
