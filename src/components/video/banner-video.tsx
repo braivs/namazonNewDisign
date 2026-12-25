@@ -34,6 +34,7 @@ const BannerVideo = () => {
   const {t} = useTranslation('banner')
   const dispatch = useAppDispatch()
   const [askAge, setAskAge] = useState<null | 'category' | 'checkbox'>(null)
+  const [dockSearch, setDockSearch] = useState(false)
   const yesRef = useRef<HTMLButtonElement>(null)
 
   const selected_category = useAppSelector(selected_categorySelector)
@@ -94,6 +95,14 @@ const BannerVideo = () => {
     }
     dispatch(videoActions.setShowTopless(true))
   }, [dispatch])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const update = () => setDockSearch(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     if (!askAge) return
@@ -178,18 +187,33 @@ const BannerVideo = () => {
               <input type="checkbox" checked={showTopless} onChange={onToggleTopless} />
               {t('video.showTopless')}
             </label>
-            <label className={s.search}>
-              <span className={s.searchLabel}>{t('video.searchPlaceholder')}</span>
-              <input
-                type="search"
-                value={searchQuery}
-                placeholder={t('video.searchPlaceholder')}
-                onChange={(event) => dispatch(videoActions.setSearchQuery(event.target.value))}
-              />
-            </label>
+            {!dockSearch && (
+              <label className={s.search}>
+                <span className={s.searchLabel}>{t('video.searchPlaceholder')}</span>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  placeholder={t('video.searchPlaceholder')}
+                  onChange={(event) => dispatch(videoActions.setSearchQuery(event.target.value))}
+                />
+              </label>
+            )}
           </div>
         </div>
       </div>
+      {dockSearch &&
+        createPortal(
+          <label className={cn(s.search, s.searchDock)}>
+            <span className={s.searchLabel}>{t('video.searchPlaceholder')}</span>
+            <input
+              type="search"
+              value={searchQuery}
+              placeholder={t('video.searchPlaceholder')}
+              onChange={(event) => dispatch(videoActions.setSearchQuery(event.target.value))}
+            />
+          </label>,
+          document.body,
+        )}
       {askAge &&
         createPortal(
           <div className={s.backdrop} onClick={() => setAskAge(null)}>
