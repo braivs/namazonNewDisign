@@ -1,0 +1,41 @@
+.block {
+  margin-top: 1.6rem;
+}
+
+.title {
+  margin: 0 0 0.7rem;
+  color: #171151;
+  font-size: 1.15rem;
+
+  @media (prefers-color-scheme: dark) {
+    color: var(--tp-header-1);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  display: block;
+  padding: 0.35rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.list a:hover {
+  color: #007bff;
+}
+
+.code {
+  font-weight: 600;
+  margin-right: 0.45rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .list a:hover {
+    color: var(--tp-icon-sky);
+  }
+}

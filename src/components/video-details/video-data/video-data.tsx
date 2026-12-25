@@ -7,15 +7,11 @@ import s from './video-data.module.scss'
 import {formatNumber} from "@/common/helpers"
 import sC from '@/common/styles.module.scss'
 import {videoTitleKey} from '@/data/video-data/video-i18n'
+import {patreonUrlForVideo} from '@/data/video-data/patreon-url'
+import {fighterNames} from '@/data/video-data/related-videos'
+import RelatedVideos from '@/components/video-details/related-videos'
+import ToplessAgeGate from '@/components/video/topless-age-gate'
 import {useTranslation} from 'react-i18next'
-
-function patreonUrlForVideo(patreonId: string, isPost?: boolean): string {
-  if (!patreonId) return ''
-  if (isPost) {
-    return `https://www.patreon.com/posts/${patreonId}`
-  }
-  return `https://www.patreon.com/namazon/shop/${patreonId}`
-}
 
 export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
   const {t} = useTranslation('video')
@@ -71,10 +67,15 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
     return t('details.playerN', {n: index + 1})
   }
 
-  return (
+  const page = (
     <div className={sC.compArticlesVideoGirl}>
       <h3>{videoCode}</h3>
       <h4>{title}</h4>
+      {videoData && /\svs\s/i.test(videoData.title) && (
+        <p className={s.fighters}>
+          {t('details.fighters')}: {fighterNames(videoData.title).join(', ')}
+        </p>
+      )}
       <Row>
         <Col
           className={cn(
@@ -299,7 +300,7 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {t('details.purchaseBtnSingle', {code: videoCode})}
+                    {t('details.purchaseBtnFull')}
                   </a>
                 )}
               </div>
@@ -339,8 +340,15 @@ export default function VideoData({videoData, youtubeID, youtubeID2}: Props) {
           </Row>
         )
       }
+      {videoData && videoData.id !== 0 && <RelatedVideos video={videoData} />}
     </div>
   )
+
+  if (videoData?.category === 'TOPLESS') {
+    return <ToplessAgeGate>{page}</ToplessAgeGate>
+  }
+
+  return page
 }
 
 type Props = {

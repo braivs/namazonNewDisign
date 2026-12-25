@@ -7,7 +7,7 @@ import s from './video-area.module.scss'
 import cn from 'classnames'
 import {Category} from '@/common/types'
 import {useAppSelector} from '@/app/store/store'
-import {videosSelector} from '@/data/video-data/video-data.slice'
+import {searchQuerySelector, videosSelector} from '@/data/video-data/video-data.slice'
 import {videoTitleKey} from '@/data/video-data/video-i18n'
 import {videoPosterSlides} from '@/data/video-data/video-posters'
 import ClubSlider from '@/components/club-slider/club-slider'
@@ -67,12 +67,24 @@ const VideoArea = () => {
   const {t} = useTranslation('video')
   const {t: tCommon} = useTranslation('common')
   const videos = useAppSelector(videosSelector)
+  const searchQuery = useAppSelector(searchQuerySelector)
+  const query = searchQuery.trim().toLowerCase()
+  const visibleVideos = query
+    ? videos.filter((item) => {
+        const title = t(`titles.${videoTitleKey(item.id)}`, {defaultValue: item.title}).toLowerCase()
+        const code = (item.code?.trim() || `NC${item.id}`).toLowerCase()
+        return title.includes(query) || item.title.toLowerCase().includes(query) || code.includes(query)
+      })
+    : videos
 
   return (
     <section className="research-area pt-130 pb-130">
       <div className="container">
+        {visibleVideos.length === 0 ? (
+          <p>{t('searchEmpty')}</p>
+        ) : (
         <div className="row">
-          {videos.map((item) => {
+          {visibleVideos.map((item) => {
             const categoryLabel = t(`categories.${item.category}`, {defaultValue: item.category})
             const title = t(`titles.${videoTitleKey(item.id)}`, {defaultValue: item.title})
             const href = `/video/${videoPublicSlug(item)}`
@@ -107,6 +119,7 @@ const VideoArea = () => {
             )
           })}
         </div>
+        )}
       </div>
     </section>
   )

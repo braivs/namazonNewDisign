@@ -1,0 +1,34 @@
+.section {
+  padding: 10px 0 50px;
+}
+
+.box {
+  padding: 36px 28px;
+  border: 1px solid rgba(23, 17, 81, 0.12);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 10px;
+  color: #171151;
+  font-size: 1.7rem;
+}
+
+.text {
+  max-width: 640px;
+  margin: 0 auto 22px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .box {
+    border-color: var(--tp-border-primary);
+    background: var(--tp-surface);
+  }
+
+  .title {
+    color: var(--tp-header-1);
+  }
+}

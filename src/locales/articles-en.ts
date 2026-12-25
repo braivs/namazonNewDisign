@@ -1,5 +1,10 @@
 export const articlesEn = {
   goToVideo: 'Go to video',
+  membershipCta: {
+    title: 'Want more from Namazon Club?',
+    text: 'Compare the collections and choose a membership.',
+    button: 'Explore membership plans',
+  },
   'december-update': {
     title: 'December update',
     items: [
@@ -8,12 +13,19 @@ export const articlesEn = {
     ],
   },
   'december-topless': {
-    title: 'December topless update',
-    items: [
-      'Opened a Topless category. The first time you open it, the site asks if you are 18 or older.',
-      'Added two topless videos: Sima vs Siya and Sima vs Maria. Previews are already on the Video page.',
+    title: 'Two New Matches. Three Fighters. One New Category.',
+    kicker: 'New release · December 2026 · 18+',
+    lead1: 'For the first time at Namazon Club, there is a dedicated Topless Wrestling collection.',
+    lead2: 'Sima steps onto the mat twice this December, facing Siya and then Maria.',
+    lead3: 'These two matches are sold separately on Patreon. Memberships cover the other Namazon collections.',
+    watchPreviews: 'Watch free previews',
+    watchPreview: 'Watch preview',
+    watchFull: 'Watch full match',
+    notesTitle: 'How to find these videos',
+    notes: [
+      'These previews are for adults only. The first time you open them, the site asks if you are 18 or older.',
       'They stay out of All categories until you check “Show topless videos”.',
-      'Full videos are on Patreon.',
+      'Full matches are sold on Patreon.',
     ],
   },
   'august-update': {

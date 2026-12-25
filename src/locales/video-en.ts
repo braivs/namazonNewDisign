@@ -8,6 +8,7 @@ const simaFightHierarchyDescription = (fightNumber: number, suffix = '') =>
   `${simaKnownAsSimonaDescription}, so hierarchically this is their ${fightNumber}th fight${suffix}.`
 
 export const videoEn = {
+  searchEmpty: 'No videos match this search.',
   categories: {
     'SUBMISSION WRESTLING': 'SUBMISSION WRESTLING',
     MMA: 'MMA',
@@ -422,6 +423,9 @@ export const videoEn = {
     purchaseInProgress: 'Full video is in progress.',
     purchaseTitleMultiple: 'Both videos available on Patreon',
     purchaseBtnSingle: 'Get {{code}} on Patreon',
+    purchaseBtnFull: 'Get the full video on Patreon',
+    relatedTitle: 'More with these fighters',
+    fighters: 'Fighters',
     downloadTitle: 'Full video available for free',
     downloadBtn: 'Download {{code}}',
     purchasePart1: 'Part 1',

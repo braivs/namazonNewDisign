@@ -2,6 +2,7 @@
 
 import imgMain from 'public/assets/img/December_2026_4parts.jpg'
 import sC from '@/common/styles.module.scss'
+import ArticleMembershipCta from '@/components/articles/article-membership-cta'
 import ArticleTitleRow from '@/components/articles/article-title-row'
 import ArticleVideoLink from '@/components/articles/article-video-link'
 import cn from 'classnames'
@@ -32,6 +33,7 @@ export const DecemberUpdateDesc: React.FC = () => {
           <p key={item}>- {item}</p>
         ))}
       </ArticleVideoLink>
+      <ArticleMembershipCta />
     </>
   )
 }

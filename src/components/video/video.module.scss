@@ -1,0 +1,9 @@
+@media (max-width: 767px) {
+  .page {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+
+  .page ~ :global(.scroll-top.open) {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}

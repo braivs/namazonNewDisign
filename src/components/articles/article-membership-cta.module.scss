@@ -1,0 +1,33 @@
+.box {
+  margin-top: 2rem;
+  padding: 1.4rem 1.35rem 1.5rem;
+  border-radius: 10px;
+  background: #f3f4f8;
+  border-left: 4px solid #171151;
+
+  @media (prefers-color-scheme: dark) {
+    background: var(--tp-surface-elevated);
+    border-left-color: var(--tp-icon-sky);
+    box-shadow: inset 0 0 0 1px var(--tp-border-primary);
+  }
+}
+
+.title {
+  margin: 0 0 0.55rem;
+  color: #171151;
+  font-size: 1.2rem;
+
+  @media (prefers-color-scheme: dark) {
+    color: var(--tp-header-1);
+  }
+}
+
+.text {
+  margin: 0 0 1rem;
+  line-height: 1.55;
+}
+
+a.button,
+a.button:hover {
+  color: #fff;
+}
