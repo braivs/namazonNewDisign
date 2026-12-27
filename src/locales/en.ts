@@ -86,6 +86,11 @@ export const en = {
     clubText: 'Compare the packs, see which clips are included, and join on Patreon.',
     clubButton: 'Explore membership plans',
     cards: {
+      'siya-packs': {
+        title: 'Siya & friends is now two packs',
+        excerpt:
+          'The Siya series is split into two memberships. One includes mixed wrestling and non-topless girl vs girl. The other is girl vs girl, including the topless matches.',
+      },
       'december-update': {
         title: 'December update',
         excerpt:

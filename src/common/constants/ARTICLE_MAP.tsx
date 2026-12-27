@@ -1,4 +1,5 @@
 import type {FC} from 'react'
+import {SiyaPacksDesc} from '@/data/articles-description/siyaPacksDesc'
 import {DecemberUpdateDesc} from '@/data/articles-description/decemberUpdateDesc'
 import {DecemberToplessDesc} from '@/data/articles-description/decemberToplessDesc'
 import {AugustUpdateDesc} from '@/data/articles-description/augustUpdateDesc'
@@ -13,6 +14,7 @@ export type {ArticleSlug} from '@/data/articles/articles-data'
 export {ARTICLE_SLUGS, isArticleSlug} from '@/data/articles/articles-data'
 
 export const ARTICLE_MAP: Record<ArticleSlug, FC> = {
+  'siya-packs': SiyaPacksDesc,
   'december-update': DecemberUpdateDesc,
   'december-topless': DecemberToplessDesc,
   'august-update': AugustUpdateDesc,

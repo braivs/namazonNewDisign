@@ -10,6 +10,12 @@ export const HOME_CARDS_INITIAL_VISIBLE = 5
 
 export const home_cards: HomeCard[] = [
   {
+    id: 'siya-packs',
+    href: '/articles/siya-packs',
+    imgRef: '/assets/img/December_2026_siya_packs.jpg',
+    date: '12.2026',
+  },
+  {
     id: 'december-topless',
     href: '/articles/december-topless',
     imgRef: '/assets/img/December_2026_topless_update.jpg',

@@ -5,6 +5,16 @@ export const articlesEn = {
     text: 'Compare the collections and choose a membership.',
     button: 'Explore membership plans',
   },
+  'siya-packs': {
+    title: 'Siya & friends is now two packs',
+    items: [
+      'The Siya & friends series is now two separate memberships on Patreon.',
+      'Siya & friends · mixed & girl vs girl, $43 / month: 14 clips. Mixed wrestling with Siya and her friends, plus the non-topless girl vs girl matches.',
+      'Siya & friends · girl vs girl + topless, $40 / month: 6 clips. Girl vs girl matches, including the topless fights NCT01 Sima vs Siya and NCT02 Sima vs Maria.',
+      'Alfia vs Maria, Sima vs Siya, Rada vs Siya, and Sima vs Siya fight 2 are in both packs. The topless matches are only in the second pack.',
+      'Compare the packs and see which clips are included on the Join Us page.',
+    ],
+  },
   'december-update': {
     title: 'December update',
     items: [

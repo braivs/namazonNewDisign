@@ -1,4 +1,5 @@
 export const ARTICLE_SLUGS = [
+  'siya-packs',
   'december-update',
   'december-topless',
   'august-update',
