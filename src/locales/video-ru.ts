@@ -525,7 +525,6 @@ export const videoRu = {
     purchaseBtnSingle: 'Приобрести {{code}} на Patreon',
     purchaseBtnFull: 'Получить полное видео на Patreon',
     relatedTitle: 'Ещё с этими участницами',
-    fighters: 'Участницы',
     downloadTitle: 'Полное видео доступно бесплатно',
     downloadBtn: 'Скачать {{code}}',
     purchasePart1: 'Часть 1',

@@ -425,7 +425,6 @@ export const videoEn = {
     purchaseBtnSingle: 'Get {{code}} on Patreon',
     purchaseBtnFull: 'Get the full video on Patreon',
     relatedTitle: 'More with these fighters',
-    fighters: 'Fighters',
     downloadTitle: 'Full video available for free',
     downloadBtn: 'Download {{code}}',
     purchasePart1: 'Part 1',
